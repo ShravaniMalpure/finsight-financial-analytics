@@ -1,0 +1,33 @@
+Finalize GroupAggregate  (cost=28351.01..28712.03 rows=1200 width=144) (actual time=300.245..307.034 rows=53 loops=1)
+  Group Key: p.processor_id, p.currency, t.classification
+  Buffers: shared hit=8456 read=7763, temp read=4544 written=4580
+  ->  Gather Merge  (cost=28351.01..28631.03 rows=2400 width=144) (actual time=300.227..306.857 rows=158 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=8456 read=7763, temp read=4544 written=4580
+        ->  Sort  (cost=27350.99..27353.99 rows=1200 width=144) (actual time=284.079..284.096 rows=53 loops=3)
+              Sort Key: p.processor_id, p.currency, t.classification
+              Sort Method: quicksort  Memory: 38kB
+              Buffers: shared hit=8456 read=7763, temp read=4544 written=4580
+              Worker 0:  Sort Method: quicksort  Memory: 38kB
+              Worker 1:  Sort Method: quicksort  Memory: 38kB
+              ->  Partial HashAggregate  (cost=27268.61..27289.61 rows=1200 width=144) (actual time=283.927..283.993 rows=53 loops=3)
+                    Group Key: p.processor_id, p.currency, t.classification
+                    Batches: 1  Memory Usage: 129kB
+                    Buffers: shared hit=8440 read=7763, temp read=4544 written=4580
+                    Worker 0:  Batches: 1  Memory Usage: 129kB
+                    Worker 1:  Batches: 1  Memory Usage: 129kB
+                    ->  Parallel Hash Join  (cost=8826.48..25670.69 rows=91310 width=83) (actual time=154.781..219.948 rows=138849 loops=3)
+                          Hash Cond: (p.txn_id = t.txn_id)
+                          Buffers: shared hit=8440 read=7763, temp read=4544 written=4580
+                          ->  Parallel Seq Scan on fact_payment p  (cost=0.00..12587.61 rows=173561 width=27) (actual time=4.399..28.052 rows=138849 loops=3)
+                                Buffers: shared hit=5834 read=5018
+                          ->  Parallel Hash  (cost=6258.10..6258.10 rows=91310 width=100) (actual time=77.271..77.272 rows=138849 loops=3)
+                                Buckets: 65536  Batches: 4  Memory Usage: 7936kB
+                                Buffers: shared hit=2600 read=2745, temp written=2152
+                                ->  Parallel Seq Scan on recon_txn t  (cost=0.00..6258.10 rows=91310 width=100) (actual time=0.032..29.167 rows=138849 loops=3)
+                                      Buffers: shared hit=2600 read=2745
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.238 ms
+Execution Time: 307.097 ms

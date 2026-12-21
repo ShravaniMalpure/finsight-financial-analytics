@@ -1,0 +1,2 @@
+dispute_id,txn_id,amount,currency,opened_at,outcome
+DSP1,T02,500.00,INR,2026-01-12T06:00:00+00:00,OPEN

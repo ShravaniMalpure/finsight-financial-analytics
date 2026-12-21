@@ -1,0 +1,6 @@
+method,currency,successful_txns,disputes,dispute_rate_pct,open_disputes
+CARD,INR,28681,46,0.160,17
+CARD,USD,9847,19,0.193,8
+NETBANKING,INR,11259,21,0.187,6
+UPI,INR,62181,126,0.203,38
+WALLET,INR,11441,22,0.192,8

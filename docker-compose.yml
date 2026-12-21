@@ -1,0 +1,26 @@
+# NOT executed in the build environment (no Docker daemon there). Review before first use.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-analyst}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-analyst}
+      POSTGRES_DB: ${POSTGRES_DB:-finsight}
+    ports: ["127.0.0.1:5432:5432"]      # bound to localhost only
+    volumes: ["finsight_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-analyst} -d $${POSTGRES_DB:-finsight}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  demo:
+    build: .
+    profiles: ["demo"]
+    ports: ["8501:8501"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  finsight_pg:

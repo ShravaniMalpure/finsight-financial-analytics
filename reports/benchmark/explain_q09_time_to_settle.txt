@@ -1,0 +1,23 @@
+GroupAggregate  (cost=5131.60..5182.46 rows=200 width=60) (actual time=249.439..285.967 rows=3 loops=1)
+  Group Key: p.processor_id
+  Buffers: shared hit=644252, temp read=181 written=182
+  ->  Gather Merge  (cost=5131.60..5173.09 rows=364 width=40) (actual time=238.232..268.441 rows=121330 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=644252, temp read=181 written=182
+        ->  Sort  (cost=4131.59..4132.13 rows=214 width=40) (actual time=227.911..232.914 rows=60665 loops=2)
+              Sort Key: p.processor_id
+              Sort Method: external merge  Disk: 1448kB
+              Buffers: shared hit=644252, temp read=181 written=182
+              Worker 0:  Sort Method: quicksort  Memory: 3663kB
+              ->  Nested Loop  (cost=0.42..4123.31 rows=214 width=40) (actual time=0.050..215.154 rows=60665 loops=2)
+                    Buffers: shared hit=644244
+                    ->  Parallel Seq Scan on recon_txn t  (cost=0.00..2473.43 rows=214 width=36) (actual time=0.013..14.322 rows=60665 loops=2)
+                          Filter: ((n_lines > 0) AND (classification = ANY ('{MATCHED_EXACT,MATCHED_WITHIN_TOLERANCE,LATE_SETTLEMENT}'::text[])))
+                          Rows Removed by Filter: 8598
+                          Buffers: shared hit=1777
+                    ->  Index Scan using fact_payment_pkey on fact_payment p  (cost=0.42..7.71 rows=1 width=68) (actual time=0.002..0.002 rows=1 loops=121330)
+                          Index Cond: (txn_id = t.txn_id)
+                          Buffers: shared hit=563894
+Planning Time: 0.222 ms
+Execution Time: 286.212 ms

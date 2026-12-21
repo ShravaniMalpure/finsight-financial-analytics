@@ -1,0 +1,10 @@
+Gather  (cost=1000.00..8822.54 rows=1 width=92) (actual time=0.234..31.265 rows=1 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=2297 read=3508
+  ->  Parallel Seq Scan on fact_settlement_line  (cost=0.00..7822.44 rows=1 width=92) (actual time=7.031..16.036 rows=0 loops=3)
+        Filter: (txn_id = 'TXN00000398'::text)
+        Rows Removed by Filter: 129116
+        Buffers: shared hit=2297 read=3508
+Planning Time: 0.094 ms
+Execution Time: 31.289 ms

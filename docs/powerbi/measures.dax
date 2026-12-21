@@ -1,0 +1,60 @@
+// FinSight DAX measures. Each one mirrors a tested SQL definition (see "SQL:" notes).
+// Paste into a table named "_Measures". Parity of the logic is checked in tests/test_powerbi_parity.py (pandas mirror of these formulas).
+
+_SingleCurrency = IF ( DISTINCTCOUNT ( fact_payment[currency] ) = 1, 1, 0 )
+
+// SQL: q11 due_txns  (settleable and expected settlement date < as-of)
+Due Txns = IF ( [_SingleCurrency] = 1, CALCULATE ( COUNTROWS ( fact_payment ), fact_payment[is_due] = TRUE () ) )
+
+// SQL: q11 matched_txns
+Matched Txns =
+IF ( [_SingleCurrency] = 1,
+     CALCULATE ( COUNTROWS ( fact_payment ), fact_payment[is_due] = TRUE (),
+                 fact_payment[classification] IN { "MATCHED_EXACT", "MATCHED_WITHIN_TOLERANCE" } ) )
+
+// SQL: q11 recon_rate_count_pct (value is a fraction; format as %)
+Recon Rate = DIVIDE ( [Matched Txns], [Due Txns] )
+
+// SQL: q11 due_value
+Captured Due = IF ( [_SingleCurrency] = 1, CALCULATE ( SUM ( fact_payment[amount] ), fact_payment[is_due] = TRUE () ) )
+
+// SQL: q01 settled_gross
+Settled Gross = IF ( [_SingleCurrency] = 1, CALCULATE ( SUM ( fact_payment[gross_allocated] ), fact_payment[is_due] = TRUE () ) )
+
+// SQL: q01 total_variance. Identity: Captured Due - Settled Gross
+Variance = [Captured Due] - [Settled Gross]
+
+// SQL: q03 variance by class
+Missing Amount = CALCULATE ( SUM ( fact_payment[variance_amount] ), fact_payment[classification] = "UNMATCHED_MISSING" )
+Partial Shortfall = CALCULATE ( SUM ( fact_payment[variance_amount] ), fact_payment[classification] = "PARTIAL_SETTLEMENT" )
+Over Settled = CALCULATE ( SUM ( fact_payment[variance_amount] ), fact_payment[classification] = "OVER_SETTLED" )   // negative number
+Tolerance and Other Differences = [Variance] - [Missing Amount] - [Partial Shortfall] - [Over Settled]
+
+// SQL: q02 success_rate_pct
+Success Rate = DIVIDE ( CALCULATE ( COUNTROWS ( fact_payment ), RELATED ( dim_status[is_settleable] ) = TRUE () ), COUNTROWS ( fact_payment ) )
+// Note: if RELATED inside CALCULATE filter is rejected, add a calculated column fact_payment[is_successful] = RELATED ( dim_status[is_settleable] ) and use it.
+
+// SQL: q08 fee_variance
+Fee Variance = CALCULATE ( SUM ( fact_payment[fee_variance] ), fact_payment[n_lines] > 0 )
+
+// SQL: q05 / exception queue
+Open Exceptions = COUNTROWS ( fact_exception )
+Exception Impact (abs) = SUMX ( fact_exception, ABS ( fact_exception[impact_amount] ) )
+High Severity Exceptions = CALCULATE ( COUNTROWS ( fact_exception ), fact_exception[severity] = "HIGH" )
+
+// SQL: q07 rolling 7 days (calendar days ending on the visible date)
+Captured 7d =
+VAR d = MAX ( dim_date[date_key] )
+RETURN CALCULATE ( SUM ( fact_payment[amount] ),
+                   fact_payment[status] IN { "SUCCESS", "REFUNDED" },
+                   DATESINPERIOD ( dim_date[date_key], d, -7, DAY ) )
+
+// SQL: q15 bank reconciliation
+Batches Not Matched To Bank =
+CALCULATE ( COUNTROWS ( fact_settlement_batch ), fact_settlement_batch[classification] IN { "BANK_MISSING", "BANK_AMOUNT_MISMATCH", "BANK_DUPLICATE_ENTRY" } )
+
+// SQL: q12 pending (status PENDING)
+Pending Amount = CALCULATE ( SUM ( fact_payment[amount] ), fact_payment[status] = "PENDING" )
+
+// Data freshness label (put in a card): the reconciliation as-of date is stored in the export, not recomputed
+Freshness Note = "Synthetic data. Reconciliation as-of " & FORMAT ( MAX ( fact_payment[last_settlement_date] ), "yyyy-mm-dd" ) & " (latest settlement date seen)."

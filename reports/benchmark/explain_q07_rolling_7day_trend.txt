@@ -1,0 +1,16 @@
+WindowAgg  (cost=6925.81..7230.75 rows=9383 width=148) (actual time=51.012..52.354 rows=912 loops=1)
+  Buffers: shared hit=3609
+  ->  Sort  (cost=6925.81..6949.26 rows=9383 width=84) (actual time=50.970..51.017 rows=912 loops=1)
+        Sort Key: fact_payment.currency, fact_payment.business_date
+        Sort Method: quicksort  Memory: 78kB
+        Buffers: shared hit=3609
+        ->  HashAggregate  (cost=6189.44..6306.72 rows=9383 width=84) (actual time=50.296..50.555 rows=912 loops=1)
+              Group Key: fact_payment.business_date, fact_payment.currency
+              Batches: 1  Memory Usage: 913kB
+              Buffers: shared hit=3609
+              ->  Seq Scan on fact_payment  (cost=0.00..4547.34 rows=93834 width=86) (actual time=1.052..12.364 rows=138525 loops=1)
+                    Buffers: shared hit=3609
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.166 ms
+Execution Time: 52.455 ms

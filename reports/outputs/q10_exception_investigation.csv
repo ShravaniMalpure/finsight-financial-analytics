@@ -1,0 +1,3 @@
+kind,ref,detail,amount,note
+EXCEPTION,EXC-TXN-TXN00084305,UNMATCHED_MISSING,40748.91,Due for settlement but no settlement line references this transaction
+TRANSACTION,TXN00084305,SUCCESS / UPI,40748.91,expected settlement 2026-06-22

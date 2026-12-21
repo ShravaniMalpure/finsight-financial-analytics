@@ -1,0 +1,3 @@
+refund_id,txn_id,amount,currency,refunded_at,refund_type
+R01,T17,1200.00,INR,2026-01-08T06:00:00+00:00,FULL
+R02,T18,100.00,INR,2026-01-08T06:00:00+00:00,PARTIAL

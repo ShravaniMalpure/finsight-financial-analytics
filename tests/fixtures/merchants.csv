@@ -1,0 +1,4 @@
+merchant_id,merchant_name,category,region,processor_id,currency
+M1,Fixture Merchant 1,Grocery,North,P01,INR
+M2,Fixture Merchant 2,Travel,South,P02,INR
+M3,Fixture Merchant 3 (intl),Electronics,International,P01,USD

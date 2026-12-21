@@ -1,0 +1,26 @@
+merchant_id,merchant_name,currency,due_txns,exception_txns,exception_rate_pct,unresolved_variance
+M0009,Synthetic Merchant 009,INR,6993,404,5.78,390634.62
+M0050,Synthetic Merchant 050,INR,3426,208,6.07,237223.79
+M0016,Synthetic Merchant 016,INR,3036,183,6.03,192477.16
+M0032,Synthetic Merchant 032,INR,3230,198,6.13,171515.51
+M0026,Synthetic Merchant 026,INR,2133,121,5.67,165648.99
+M0029,Synthetic Merchant 029,INR,2176,129,5.93,151379.84
+M0053,Synthetic Merchant 053,INR,1587,81,5.10,145982.88
+M0043,Synthetic Merchant 043,INR,5097,280,5.49,145882.10
+M0003,Synthetic Merchant 003,INR,2279,131,5.75,145373.92
+M0021,Synthetic Merchant 021,INR,2013,104,5.17,138165.40
+M0042,Synthetic Merchant 042,INR,1260,69,5.48,136048.39
+M0044,Synthetic Merchant 044,INR,5031,313,6.22,122058.17
+M0019,Synthetic Merchant 019,INR,3401,201,5.91,112449.20
+M0030,Synthetic Merchant 030,INR,1902,117,6.15,101346.36
+M0034,Synthetic Merchant 034,INR,2330,139,5.97,94706.60
+M0027,Synthetic Merchant 027,INR,2111,113,5.35,90695.45
+M0004,Synthetic Merchant 004,INR,1845,101,5.47,89232.51
+M0046,Synthetic Merchant 046,INR,964,57,5.91,77748.76
+M0045,Synthetic Merchant 045,INR,1161,69,5.94,73523.97
+M0035,Synthetic Merchant 035,INR,999,61,6.11,69852.41
+M0020,Synthetic Merchant 020,INR,1548,82,5.30,69638.60
+M0013,Synthetic Merchant 013,INR,1830,95,5.19,69249.45
+M0049,Synthetic Merchant 049,INR,1194,65,5.44,66430.33
+M0025,Synthetic Merchant 025,INR,1649,98,5.94,61351.18
+M0008,Synthetic Merchant 008,INR,1065,56,5.26,60371.64

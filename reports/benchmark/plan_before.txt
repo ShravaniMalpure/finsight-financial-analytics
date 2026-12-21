@@ -1,0 +1,6 @@
+Seq Scan on fact_settlement_line  (cost=0.00..2557.25 rows=251 width=282) (actual time=0.020..7.784 rows=1 loops=1)
+  Filter: (txn_id = 'TXN00000151'::text)
+  Rows Removed by Filter: 128844
+  Buffers: shared hit=1930
+Planning Time: 0.058 ms
+Execution Time: 7.793 ms

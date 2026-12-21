@@ -1,0 +1,30 @@
+Finalize GroupAggregate  (cost=13890.04..17390.57 rows=9336 width=260) (actual time=108.719..154.283 rows=912 loops=1)
+  Group Key: p.business_date, p.currency
+  Filter: (sum(p.amount) FILTER (WHERE t.is_due) IS NOT NULL)
+  Buffers: shared hit=5445, temp read=849 written=851
+  ->  Gather Merge  (cost=13890.04..16757.22 rows=9383 width=260) (actual time=108.672..150.224 rows=1813 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=5445, temp read=849 written=851
+        ->  Partial GroupAggregate  (cost=12890.03..14701.62 rows=9383 width=260) (actual time=98.121..135.173 rows=906 loops=2)
+              Group Key: p.business_date, p.currency
+              Buffers: shared hit=5445, temp read=849 written=851
+              ->  Sort  (cost=12890.03..12997.17 rows=42857 width=123) (actual time=98.033..106.613 rows=69262 loops=2)
+                    Sort Key: p.business_date, p.currency
+                    Sort Method: external merge  Disk: 3264kB
+                    Buffers: shared hit=5445, temp read=849 written=851
+                    Worker 0:  Sort Method: external merge  Disk: 3528kB
+                    ->  Parallel Hash Join  (cost=4488.70..6806.77 rows=42857 width=123) (actual time=37.225..72.442 rows=69262 loops=2)
+                          Hash Cond: (t.txn_id = p.txn_id)
+                          Buffers: shared hit=5400
+                          ->  Parallel Seq Scan on recon_txn t  (cost=0.00..2205.57 rows=42857 width=101) (actual time=0.009..8.122 rows=69262 loops=2)
+                                Buffers: shared hit=1777
+                          ->  Parallel Hash  (cost=3999.97..3999.97 rows=39098 width=86) (actual time=36.803..36.804 rows=69262 loops=2)
+                                Buckets: 262144 (originally 131072)  Batches: 1 (originally 1)  Memory Usage: 11776kB
+                                Buffers: shared hit=3609
+                                ->  Parallel Seq Scan on fact_payment p  (cost=0.00..3999.97 rows=39098 width=86) (actual time=0.564..12.223 rows=69262 loops=2)
+                                      Buffers: shared hit=3609
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.327 ms
+Execution Time: 154.837 ms

@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+powerbi_export/*.csv
+*.pbix
+.streamlit/secrets.toml
+
+# extra safety
+.env.*
+!.env.example
+*.zip
+*.pem
+*.key
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.DS_Store

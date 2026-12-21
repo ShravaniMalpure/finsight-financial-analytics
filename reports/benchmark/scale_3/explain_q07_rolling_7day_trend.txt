@@ -1,0 +1,31 @@
+WindowAgg  (cost=16977.60..17007.24 rows=912 width=120) (actual time=108.673..112.021 rows=912 loops=1)
+  Buffers: shared hit=6122 read=4762
+  ->  Sort  (cost=16977.60..16979.88 rows=912 width=56) (actual time=108.646..109.852 rows=912 loops=1)
+        Sort Key: fact_payment.currency, fact_payment.business_date
+        Sort Method: quicksort  Memory: 78kB
+        Buffers: shared hit=6122 read=4762
+        ->  Finalize GroupAggregate  (cost=16681.19..16932.77 rows=912 width=56) (actual time=104.777..109.194 rows=912 loops=1)
+              Group Key: fact_payment.business_date, fact_payment.currency
+              Buffers: shared hit=6122 read=4762
+              ->  Gather Merge  (cost=16681.19..16894.01 rows=1824 width=56) (actual time=104.756..106.969 rows=2603 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=6122 read=4762
+                    ->  Sort  (cost=15681.17..15683.45 rows=912 width=56) (actual time=89.638..89.768 rows=868 loops=3)
+                          Sort Key: fact_payment.business_date, fact_payment.currency
+                          Sort Method: quicksort  Memory: 127kB
+                          Buffers: shared hit=6122 read=4762
+                          Worker 0:  Sort Method: quicksort  Memory: 126kB
+                          Worker 1:  Sort Method: quicksort  Memory: 126kB
+                          ->  Partial HashAggregate  (cost=15624.93..15636.33 rows=912 width=56) (actual time=88.626..89.189 rows=868 loops=3)
+                                Group Key: fact_payment.business_date, fact_payment.currency
+                                Batches: 1  Memory Usage: 553kB
+                                Buffers: shared hit=6090 read=4762
+                                Worker 0:  Batches: 1  Memory Usage: 553kB
+                                Worker 1:  Batches: 1  Memory Usage: 553kB
+                                ->  Parallel Seq Scan on fact_payment  (cost=0.00..12587.61 rows=173561 width=22) (actual time=3.613..19.372 rows=138849 loops=3)
+                                      Buffers: shared hit=6090 read=4762
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.234 ms
+Execution Time: 112.214 ms

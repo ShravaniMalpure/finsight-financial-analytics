@@ -1,0 +1,24 @@
+Sort  (cost=9430.63..9454.09 rows=9383 width=208) (actual time=148.635..148.640 rows=6 loops=1)
+  Sort Key: p.processor_id, p.currency
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=5386
+  ->  HashAggregate  (cost=8483.15..8811.55 rows=9383 width=208) (actual time=148.546..148.623 rows=6 loops=1)
+        Group Key: p.processor_id, p.currency
+        Batches: 1  Memory Usage: 409kB
+        Buffers: shared hit=5386
+        ->  Hash Join  (cost=2960.92..7754.59 rows=36428 width=114) (actual time=51.912..108.913 rows=123409 loops=1)
+              Hash Cond: (p.txn_id = t.txn_id)
+              Buffers: shared hit=5386
+              ->  Seq Scan on fact_payment p  (cost=0.00..4547.34 rows=93834 width=114) (actual time=1.137..14.186 rows=138525 loops=1)
+                    Buffers: shared hit=3609
+              ->  Hash  (cost=2505.57..2505.57 rows=36428 width=64) (actual time=50.597..50.598 rows=123409 loops=1)
+                    Buckets: 131072 (originally 65536)  Batches: 1 (originally 1)  Memory Usage: 8035kB
+                    Buffers: shared hit=1777
+                    ->  Seq Scan on recon_txn t  (cost=0.00..2505.57 rows=36428 width=64) (actual time=0.007..19.797 rows=123409 loops=1)
+                          Filter: is_due
+                          Rows Removed by Filter: 15116
+                          Buffers: shared hit=1777
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.288 ms
+Execution Time: 148.751 ms

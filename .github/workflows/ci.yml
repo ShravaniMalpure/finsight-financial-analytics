@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: analyst, POSTGRES_PASSWORD: analyst, POSTGRES_DB: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U analyst" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://analyst:analyst@localhost:5432/finsight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pip check
+      - name: Small dataset end-to-end (scale 0.1)
+        run: |
+          PGPASSWORD=analyst psql -h localhost -U analyst -d postgres -c "CREATE DATABASE finsight"
+          python -m finsight generate --data data/ci --scale 0.1
+          python -m finsight load --data data/ci
+          python -m finsight questions
+          python -m finsight snapshot
+      - run: python -m pytest -q

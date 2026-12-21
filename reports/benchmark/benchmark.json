@@ -1,0 +1,61 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cores": 4,
+    "ram_mb": 16087,
+    "os": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "note": "Single run on a shared cloud container; timings are indicative only (median of 5 unless stated).",
+  "postgres": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+  "rows": {
+    "transactions": 138525,
+    "settlement_lines": 128845,
+    "bank_entries": 1901,
+    "exceptions": 6922
+  },
+  "run_reconciliation_ms_3_runs": [
+    6035,
+    5963,
+    5881
+  ],
+  "drillthrough_lines_for_one_txn_ms_median_min_max": {
+    "without_index": [
+      10.13,
+      8.66,
+      16.01
+    ],
+    "with_index": [
+      0.13,
+      0.1,
+      0.55
+    ]
+  },
+  "questions_ms_median_min_max": {
+    "q01_daily_financial_bridge": [
+      131.68,
+      119.11,
+      165.48
+    ],
+    "q03_settlement_gap_summary": [
+      169.81,
+      161.11,
+      201.99
+    ],
+    "q07_rolling_7day_trend": [
+      64.44,
+      46.54,
+      82.78
+    ],
+    "q09_time_to_settle": [
+      255.44,
+      253.28,
+      273.9
+    ],
+    "q11_reconciliation_rate": [
+      123.37,
+      115.19,
+      146.78
+    ]
+  }
+}

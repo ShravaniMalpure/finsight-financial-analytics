@@ -1,0 +1,9 @@
+Bitmap Heap Scan on fact_settlement_line  (cost=18.36..717.92 rows=251 width=282) (actual time=0.006..0.007 rows=1 loops=1)
+  Recheck Cond: (txn_id = 'TXN00000151'::text)
+  Heap Blocks: exact=1
+  Buffers: shared hit=4
+  ->  Bitmap Index Scan on ix_fsl_txn  (cost=0.00..18.30 rows=251 width=0) (actual time=0.005..0.005 rows=1 loops=1)
+        Index Cond: (txn_id = 'TXN00000151'::text)
+        Buffers: shared hit=3
+Planning Time: 0.039 ms
+Execution Time: 0.025 ms
